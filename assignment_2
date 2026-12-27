@@ -1,0 +1,105 @@
+# 1. List Comprehension - Filter affordable products
+
+prices = [500, 1500, 800, 2000]
+
+affordable = [p for p in prices if p < 1000]
+
+print(affordable)
+
+
+
+# 2. Tuple - Store passing exam scores
+
+scores = (80, 35, 90, 45)
+
+passed = tuple(s for s in scores if s >= 50)
+
+print(passed)
+
+
+
+# 3. Set Comprehension - Remove duplicate employee skills
+
+skills = ["Python", "SQL", "python", "sql"]
+
+unique = {s.lower() for s in skills}
+
+print(unique)
+
+
+
+# 4. Dictionary Comprehension - Increase employee salaries by 10%
+
+salaries = {"Alice": 30000, "Bob": 40000}
+
+updated = {name: salary * 1.1 for name, salary in salaries.items()}
+
+print(updated)
+
+
+
+# 5. Lambda - Calculate product discount
+
+discount = lambda price: price * 0.9
+
+print(discount(1000))
+
+
+
+# 6. Lambda - Sort employees by salary
+
+employees = [("Alice", 50000), ("Bob", 30000)]
+
+employees.sort(key=lambda x: x[1])
+
+print(employees)
+
+
+
+# 7. Reference Assignment - Share a shopping cart
+
+cart = ["Phone", "Laptop"]
+shared_cart = cart
+
+shared_cart.append("Watch")
+
+print(cart)
+
+
+
+# 8. Shallow Copy - Copy a team with shared skills
+
+import copy
+
+team = {"skills": ["Python", "SQL"]}
+new_team = copy.copy(team)
+
+new_team["skills"].append("AI")
+
+print(team)
+print(new_team)
+# Output: {'skills': ['Python', 'SQL', 'AI']}
+# Output: {'skills': ['Python', 'SQL', 'AI']}
+
+
+# 9. Deep Copy - Create independent employee profiles
+
+employee = {"skills": ["Python", "SQL"]}
+new_employee = copy.deepcopy(employee)
+
+new_employee["skills"].append("AI")
+
+print(employee)
+print(new_employee)
+# Output: {'skills': ['Python', 'SQL']}
+# Output: {'skills': ['Python', 'SQL', 'AI']}
+
+
+# 10. Type Casting - Remove duplicate technologies
+
+technologies = ["Python", "Java", "Python", "React"]
+
+unique = list(set(technologies))
+
+print(unique)
+# Possible Output: ['Python', 'Java', 'React']
