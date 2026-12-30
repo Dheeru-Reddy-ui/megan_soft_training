@@ -1,0 +1,127 @@
+# iterators
+customers = ["Alice", "Bob", "John"]
+queue = iter(customers)
+
+print(next(queue))
+print(next(queue))
+print(next(queue))
+
+# using a for loop
+salaries = iter([25000, 45000, 30000, 60000])
+
+for salary in salaries:
+    if salary > 40000:
+        print(salary)
+
+# enumerate
+products = ["Laptop", "Phone", "Tablet"]
+
+for n, product in enumerate(products, 1):
+    print(n, product)
+
+# zip
+names = ["Alice", "Bob", "John"]
+salaries = [30000, 45000, 50000]
+
+for name, salary in zip(names, salaries):
+    print(name, salary)
+
+# islice
+from itertools import islice
+
+orders = iter(["Pizza", "Burger", "Pasta", "Sandwich"])
+
+print(list(islice(orders, 3)))
+
+# cycle()
+from itertools import cycle
+
+employees = cycle(["Rahul", "John"])
+
+for i in range(5):
+    print(next(employees))
+
+# accumulate
+from itertools import accumulate
+
+sales = [100, 200, 300, 400]
+
+print(list(accumulate(sales)))
+
+# tee
+from itertools import tee
+
+a, b = tee(iter([10, 20, 30]))
+
+print(next(a))
+print(next(a))
+print(next(b))
+
+# sys
+import sys
+
+data = list(range(1000000))
+a = iter(data)
+b = (x for x in range(1000000))
+
+print("List:", sys.getsizeof(data))
+print("Iterator:", sys.getsizeof(a))
+print("Generator:", sys.getsizeof(b))
+
+# closure
+def converter(rate):
+    def convert(amount):
+        return amount * rate
+    return convert
+
+usd_to_inr = converter(85)
+
+print(usd_to_inr(10))
+print(usd_to_inr(20))
+
+# closure
+def bonus(percent):
+    def salary(amount):
+        return amount + amount * percent / 100
+    return salary
+
+calculate = bonus(10)
+
+print(calculate(30000))
+print(calculate(50000))
+
+# decorator
+def confirm(func):
+    def wrapper():
+        func()
+        print("Order confirmed!")
+    return wrapper
+
+@confirm
+def pizza():
+    print("Pizza ordered")
+
+@confirm
+def burger():
+    print("Burger ordered")
+
+pizza()
+burger()
+
+# decorator
+def check_stock(func):
+    def wrapper(stock):
+        if stock > 0:
+            func(stock)
+        else:
+            print("Out of stock")
+    return wrapper
+
+@check_stock
+def purchase(stock):
+    print("Purchase successful")
+
+purchase(5)
+purchase(0)
+
+
