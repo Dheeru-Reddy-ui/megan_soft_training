@@ -1,0 +1,61 @@
+def shopping_cart(*amounts):
+    total = 0
+    for amount in amounts:
+        total += amount
+    print("Total Amount:", total)
+    print("Number of Items:", len(amounts))
+
+shopping_cart(200, 500, 300, 150, 350)
+
+
+def exam_results(*marks):
+    print("Highest Marks:", max(marks))
+    print("Lowest Marks:", min(marks))
+    print("Average Marks:", sum(marks)/len(marks))
+
+exam_results(85, 90, 75, 80, 95)
+
+
+def check_eligibility(*ages):
+    for age in ages:
+        if age >= 18:
+            print(age, ": Eligible")
+        else:
+            print(age, ": Not Eligible")
+
+check_eligibility(22, 16, 25, 17, 30)
+
+
+def product_details(**kwargs):
+    print(kwargs)
+
+product_details(
+    name="Laptop",
+    brand="Dell",
+    price=55000,
+    stock=20
+)
+
+
+
+def job_application(**details):
+    print("Candidate Details:")
+    for key, value in details.items():
+        print(key, ":", value)
+
+job_application(
+    name="Dheeru",
+    role="AI Engineer",
+    experience=0,
+    skill="Python"
+)
+
+print("-------------------------")
+
+job_application(
+    name="Rahul",
+    role="Software Developer",
+    experience=2,
+    skill="Java",
+    certification="AWS"
+)
