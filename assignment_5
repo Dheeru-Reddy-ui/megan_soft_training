@@ -36,3 +36,31 @@ account = atm()
 print("Initial Balance:", next(account))
 print("After Withdrawal:", next(account))
 print("Remaining Balance:", next(account))
+
+
+def qualified(scores):
+    for n in scores:
+        if n >= 80:
+            yield n
+
+a = qualified([65, 85, 90, 45, 95])
+
+for n in a:
+    print(n)
+
+
+
+import sys
+
+a = range(1000000)
+b = iter(a)
+
+print(sys.getsizeof(a))
+print(sys.getsizeof(b))
+
+for n in b:
+    if n < 5:
+        print(n)
+    else:
+        break
+                    
