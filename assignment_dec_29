@@ -1,0 +1,38 @@
+customers = ["Rahul", "Arjun", "Mahesh"]
+
+queue = iter(customers)
+
+print(next(queue))
+print(next(queue))
+print(next(queue))
+print(next(queue, "No customers left"))
+
+
+def order_status():
+    yield "Order Confirmed"
+    yield "Order Packed"
+    yield "Order Shipped"
+    yield "Order Delivered"
+
+order = order_status()
+
+print(next(order))
+print(next(order))
+print(next(order))
+print(next(order))
+
+def atm():
+    balance = 10000
+    yield balance
+
+    balance -= 2000
+    yield balance
+
+    balance -= 3000
+    yield balance
+
+account = atm()
+
+print("Initial Balance:", next(account))
+print("After Withdrawal:", next(account))
+print("Remaining Balance:", next(account))
